@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heijahid · Free tools for Bangladeshi students &amp; engineers</title>
+<meta name="description" content="Free open-source tools: BNBC 2020 seismic calculator, rainfall IDF, taka in words, CGPA calculator, Bangla calendar, land and rebar calculators, beam and truss analyzers.">
+<link rel="stylesheet" href="style.css"><style>.tool{display:block;text-decoration:none;color:inherit}.tool h3{margin:0 0 4px;color:var(--pri)}.tool p{margin:0;color:var(--mut);font-size:.9rem}.tag{font-size:.7rem;background:#eaf3ef;color:var(--pri);padding:2px 8px;border-radius:10px;margin-right:4px}</style></head><body>
+<header><h1>Free tools · বিনামূল্যে টুলস</h1><p>Open-source, no sign-up, no ads. Built for students and engineers in Bangladesh.</p></header><main>
+<div class="grid" id="list"></div>
+<p class="note">All tools are open source (MIT). Engineering tools are learning aids: verify results against the official codes and standards before use in design.</p></main>
+<footer>© Heijahid · <a href="https://github.com/Heijahid">GitHub</a></footer>
+<script>
+const U='https://heijahid.github.io/';
+const T=[
+['bnbc-seismic-calculator','BNBC 2020 Seismic Calculator','Equivalent static base shear, SDC, spectrum plot.','Civil'],
+['bnbc-quick-lookup','BNBC 2020 Quick Lookup','Z by town, wind speed, live loads, load combinations.','Civil'],
+['beam-analyzer','Beam Analyzer','Reactions, SFD, BMD and deflection for continuous beams.','Civil'],
+['truss-analyzer','Truss Analyzer','2D truss member forces (tension/compression), reactions.','Civil'],
+['rc-beam-checker','RC Beam Checker','Flexure capacity, required steel, stirrups (ACI-style).','Civil'],
+['rainfall-idf','Rainfall IDF Calculator','Gumbel and Log-Pearson III frequency analysis, IDF curves.','Civil'],
+['rebar-weight-calculator','Rebar Weight Calculator','Weight, stirrup length and count.','Civil'],
+['construction-quantity-estimator','Quantity Estimator','Concrete mix and brickwork materials.','Civil'],
+['section-properties','Section Properties','Centroid, I, S, r for composite sections.','Civil'],
+['bd-land-calculator','Land Calculator','Shatangsho, katha, bigha, acre and plot area.','Everyday'],
+['taka-in-words','Taka in Words','Amount to words in Bangla and English.','Everyday'],
+['bangla-calendar','Bangla Date Converter','Bangla ⇄ English dates (revised calendar).','Everyday'],
+['cgpa-calculator','CGPA Calculator','CGPA planner and required SGPA.','Students']];
+document.getElementById('list').innerHTML=T.map(t=>`<a class="card tool" href="${U+t[0]}/"><h3>${t[1]}</h3><p>${t[2]}</p><div style="margin-top:8px"><span class="tag">${t[3]}</span></div></a>`).join('');
+</script></body></html>
