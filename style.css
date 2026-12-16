@@ -28,3 +28,13 @@ th{background:#eef3f0}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .note{color:var(--mut);font-size:.85rem}
 .big{font-size:1.6rem;font-weight:700;color:var(--pri)}
+.featured-tool{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:center}
+.featured-tool h2{margin:12px 0 4px;color:var(--pri)}
+.featured-tool .note{margin:0 0 12px}
+.tool-link{display:inline-block;margin-top:8px;color:var(--pri);font-weight:650;text-decoration:none}
+.tool-link:hover{text-decoration:underline}
+.json-example{padding:12px;border-radius:9px;background:#f5f7fb}
+.json-example p{margin:0 0 5px;color:var(--mut);font-size:.7rem;font-weight:650;letter-spacing:.06em}
+.json-example pre{overflow-x:auto;margin:0 0 10px;color:var(--ink);font: .8rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.json-example pre:last-child{margin-bottom:0}
+@media(max-width:600px){.featured-tool{grid-template-columns:1fr}}
