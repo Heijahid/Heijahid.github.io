@@ -1,0 +1,10 @@
+main{max-width:680px}
+.back-link{display:inline-block;margin:0 0 12px;color:var(--pri);text-decoration:none;font-weight:600}
+.back-link:hover{text-decoration:underline}
+h2{margin:0 0 10px;font-size:1.1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fields label{margin:0 0 12px}
+form button{margin-top:12px}
+.result{min-height:1.5em;margin:12px 0 0;font-weight:650;color:var(--pri);overflow-wrap:anywhere}
+.result:empty{display:none}
+.result.error{color:#b3261e}

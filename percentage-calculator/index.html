@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate a percentage, find what percent one number is of another, or increase and decrease values by a percentage.">
+  <title>Percentage Calculator · Heijahid</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Percentage Calculator</h1>
+    <p>Quick percentage calculations, right in your browser.</p>
+  </header>
+  <main>
+    <a class="back-link" href="../">← All tools</a>
+    <section class="card" aria-labelledby="of-title">
+      <h2 id="of-title">What is X% of Y?</h2>
+      <form data-calculation="of">
+        <div class="fields">
+          <label>X (%)<input name="percent" type="number" step="any" inputmode="decimal" required></label>
+          <label>Y<input name="value" type="number" step="any" inputmode="decimal" required></label>
+        </div>
+        <button type="submit">Calculate</button>
+        <p class="result" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="ratio-title">
+      <h2 id="ratio-title">X is what percent of Y?</h2>
+      <form data-calculation="ratio">
+        <div class="fields">
+          <label>X<input name="part" type="number" step="any" inputmode="decimal" required></label>
+          <label>Y<input name="whole" type="number" step="any" inputmode="decimal" required></label>
+        </div>
+        <button type="submit">Calculate</button>
+        <p class="result" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="change-title">
+      <h2 id="change-title">Increase or decrease by a percent</h2>
+      <form data-calculation="change">
+        <div class="fields">
+          <label>Starting value<input name="value" type="number" step="any" inputmode="decimal" required></label>
+          <label>Change (%)<input name="percent" type="number" step="any" inputmode="decimal" required></label>
+          <label>Operation
+            <select name="operation">
+              <option value="increase">Increase</option>
+              <option value="decrease">Decrease</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Calculate</button>
+        <p class="result" aria-live="polite"></p>
+      </form>
+    </section>
+    <p class="note">Calculations happen on your device. No data is sent or saved.</p>
+  </main>
+  <footer>© Heijahid · <a href="https://github.com/Heijahid">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
