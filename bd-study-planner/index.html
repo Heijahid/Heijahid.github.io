@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A free, private weekly study planner with task tracking and a focus timer. Your plan stays in your browser.">
+    <title>Study Week — BD Study Planner</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Study Week home">
+          <span class="brand-mark" aria-hidden="true">s.</span>
+          <span>study<span class="brand-light">week</span></span>
+        </a>
+        <div class="header-meta">
+          <span class="privacy-badge"><span aria-hidden="true">●</span> YOUR PLAN STAYS ON THIS DEVICE</span>
+          <a class="github-link" href="https://github.com/Heijahid/bd-study-planner" target="_blank" rel="noreferrer">Open source <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label">YOUR STUDY SPACE</p>
+            <h1>Make room for <span>your goals.</span></h1>
+            <p class="welcome-copy">A little progress, planned with care. Pick a task and start where you are.</p>
+          </div>
+          <button class="button button-outline print-button" id="print-plan" type="button"><span aria-hidden="true">▤</span> Print my week</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Weekly progress">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon mint" aria-hidden="true">◷</span><span class="stat-label">PLANNED THIS WEEK</span></div>
+            <p class="stat-value" id="planned-stat">0 <span>min</span></p>
+            <p class="stat-detail">Across your study tasks</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon peach" aria-hidden="true">✓</span><span class="stat-label">TASKS COMPLETED</span></div>
+            <p class="stat-value" id="completed-stat">0 <span>/ 0</span></p>
+            <p class="stat-detail" id="completed-detail">Your week, one task at a time</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon lilac" aria-hidden="true">✳</span><span class="stat-label">FOCUS TIME</span></div>
+            <p class="stat-value" id="focus-stat">0 <span>min</span></p>
+            <p class="stat-detail">Logged this week</p>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <div class="planner-column">
+            <section class="panel plan-panel" aria-labelledby="plan-heading">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">KEEP IT DOABLE</p>
+                  <h2 id="plan-heading">Your study plan</h2>
+                </div>
+                <span class="week-chip" id="week-range">THIS WEEK</span>
+              </div>
+              <div class="progress-block">
+                <div class="progress-label"><span>Weekly progress</span><strong id="progress-label">0%</strong></div>
+                <div class="progress-track" role="progressbar" aria-label="Weekly tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
+              </div>
+              <div class="task-list" id="task-list" aria-live="polite"></div>
+              <div class="empty-state" id="empty-state">
+                <span class="empty-illustration" aria-hidden="true">✎</span>
+                <strong>Your week is a blank page.</strong>
+                <span>Add one small task to get started.</span>
+              </div>
+            </section>
+
+            <section class="panel add-panel" aria-labelledby="add-heading">
+              <div class="section-heading add-heading">
+                <div>
+                  <p class="eyebrow">A PLAN YOU CAN KEEP</p>
+                  <h2 id="add-heading">Add a study task</h2>
+                </div>
+              </div>
+              <form id="task-form">
+                <label class="field full-field">
+                  <span>What do you want to study?</span>
+                  <input id="task-title" name="title" maxlength="90" placeholder="e.g. Review chapter 3 notes" required>
+                </label>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Subject</span>
+                    <input id="task-subject" name="subject" maxlength="40" placeholder="e.g. Mathematics" required>
+                  </label>
+                  <label class="field">
+                    <span>Due date</span>
+                    <input id="task-date" name="date" type="date" required>
+                  </label>
+                  <label class="field">
+                    <span>Time estimate</span>
+                    <select id="task-minutes" name="minutes">
+                      <option value="25">25 minutes</option>
+                      <option value="45">45 minutes</option>
+                      <option value="60">1 hour</option>
+                      <option value="90">1.5 hours</option>
+                      <option value="120">2 hours</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Priority</span>
+                    <select id="task-priority" name="priority">
+                      <option value="normal">Normal</option>
+                      <option value="high">Important</option>
+                      <option value="low">Whenever</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-footer">
+                  <p class="form-hint">Small, clear tasks are easier to begin.</p>
+                  <button class="button button-primary" type="submit">Add to my week <span aria-hidden="true">↗</span></button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <aside class="focus-column">
+            <section class="panel focus-panel" aria-labelledby="focus-heading">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">ONE THING AT A TIME</p>
+                  <h2 id="focus-heading">Focus room</h2>
+                </div>
+                <span class="focus-star" aria-hidden="true">✳</span>
+              </div>
+              <p class="focus-copy">Give one thing your full attention. Your focus log stays here, too.</p>
+              <div class="timer-modes" role="group" aria-label="Timer mode">
+                <button class="mode-button selected" type="button" data-mode="focus" aria-pressed="true">Focus · 25 min</button>
+                <button class="mode-button" type="button" data-mode="break" aria-pressed="false">Short break · 5 min</button>
+              </div>
+              <div class="timer-face" aria-live="off">
+                <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="timer-track" cx="110" cy="110" r="99"></circle>
+                  <circle class="timer-progress" id="timer-progress" cx="110" cy="110" r="99"></circle>
+                </svg>
+                <div class="timer-center">
+                  <span class="timer-caption" id="timer-caption">READY WHEN YOU ARE</span>
+                  <time class="timer-time" id="timer-time" datetime="PT25M">25:00</time>
+                  <span class="timer-state" id="timer-state">A gentle start is still a start.</span>
+                </div>
+              </div>
+              <label class="field focus-task-field">
+                <span>Focus on a task <span class="optional">(optional)</span></span>
+                <select id="focus-task"><option value="">Just a study session</option></select>
+              </label>
+              <div class="timer-actions">
+                <button class="button button-primary timer-start" id="timer-toggle" type="button">Start focus <span aria-hidden="true">→</span></button>
+                <button class="button button-outline timer-reset" id="timer-reset" type="button">Reset</button>
+              </div>
+              <p class="timer-note">Tip: put your phone away and take a breath before you begin.</p>
+            </section>
+            <section class="gentle-note">
+              <span class="note-sparkle" aria-hidden="true">✦</span>
+              <p><strong>You don't need a perfect plan.</strong><br>Just a next step that feels possible.</p>
+            </section>
+          </aside>
+        </section>
+
+        <p class="app-notice" id="app-notice" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="footer">
+        <span>Made for students, wherever they study.</span>
+        <span>No sign-up · No ads · Your data stays on this device</span>
+      </footer>
+    </div>
+  </body>
+</html>
