@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build and analyze 2D rigid frames in your browser using the direct stiffness method. View support reactions, joint displacements, and member end forces.">
+  <title>FrameLab · 2D Frame Analysis Studio</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>FrameLab <span>2D Frame Analysis Studio</span></h1>
+    <p>Model a plane frame, apply loads and restraints, and inspect its linear-elastic response.</p>
+  </header>
+  <main>
+    <a class="back-link" href="../">← All tools</a>
+    <p class="safety-note"><strong>Engineering aid only.</strong> Uses first-order linear elastic analysis with prismatic Euler–Bernoulli members. It does not check design capacity, buckling, connections, second-order effects, or code compliance. Verify the model and results independently before relying on them.</p>
+
+    <section class="card">
+      <div class="section-heading">
+        <div><h2>1. Define the frame</h2><p>Coordinates are in m; loads in kN and kN·m. Supports restrain global degrees of freedom.</p></div>
+        <div class="toolbar">
+          <button id="sample-button" class="ghost" type="button">Load portal-frame example</button>
+          <button id="add-node-button" class="ghost" type="button">+ Node</button>
+          <button id="add-member-button" class="ghost" type="button">+ Member</button>
+        </div>
+      </div>
+      <h3>Joints</h3>
+      <div class="scroll"><table><thead><tr><th>ID</th><th>X (m)</th><th>Y (m)</th><th>Fx (kN)</th><th>Fy (kN)</th><th>M (kN·m)</th><th>Restraint</th><th></th></tr></thead><tbody id="nodes-body"></tbody></table></div>
+      <h3>Members</h3>
+      <p class="table-note">E in GPa · A in cm² · I in cm⁴ · distributed load wx/wy in global kN/m</p>
+      <div class="scroll"><table><thead><tr><th>ID</th><th>Start</th><th>End</th><th>E</th><th>A</th><th>I</th><th>wx</th><th>wy</th><th></th></tr></thead><tbody id="members-body"></tbody></table></div>
+      <div class="model-actions">
+        <button id="analyze-button" type="button">Analyze frame</button>
+        <button id="export-button" class="ghost" type="button">Export JSON</button>
+        <button id="import-button" class="ghost" type="button">Import JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p id="error-message" class="error-message" role="alert"></p>
+    </section>
+
+    <section class="card" aria-labelledby="diagram-heading">
+      <div class="section-heading">
+        <div><h2 id="diagram-heading">2. Model view</h2><p>Solid lines show the frame; dashed lines show the deformed shape.</p></div>
+        <label class="scale-control">Deformation display <input id="deformation-scale" type="range" min="0.25" max="4" step="0.25" value="1"><output id="scale-value">1×</output></label>
+      </div>
+      <div class="diagram-wrap"><svg id="frame-diagram" viewBox="0 0 760 430" role="img" aria-label="Frame model and deformed shape"></svg></div>
+      <div class="legend"><span><i class="legend-frame"></i>Undeformed</span><span><i class="legend-deformed"></i>Deformed (display scale only)</span><span>Fx/Fy = nodal loads · wx/wy = global member loads</span></div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><div><h2>3. Analysis results</h2><p>Displacements are reported in mm and mrad; member actions in local coordinates.</p></div><span id="result-status" class="status">Not analyzed</span></div>
+      <p id="results-placeholder" class="note">Edit the example or your model, then select “Analyze frame”.</p>
+      <div id="results-content" hidden>
+        <h3>Joint response and support reactions</h3>
+        <div class="scroll"><table><thead><tr><th>Node</th><th>ux (mm)</th><th>uy (mm)</th><th>rz (mrad)</th><th>Rx (kN)</th><th>Ry (kN)</th><th>RM (kN·m)</th></tr></thead><tbody id="node-results"></tbody></table></div>
+        <h3>Member local end actions</h3>
+        <div class="scroll"><table><thead><tr><th>Member</th><th>End</th><th>N (kN)</th><th>V (kN)</th><th>M (kN·m)</th></tr></thead><tbody id="member-results"></tbody></table></div>
+      </div>
+    </section>
+    <details class="card assumptions"><summary>Method and assumptions</summary>
+      <ul>
+        <li>Linear static analysis by the direct stiffness method with three degrees of freedom per joint.</li>
+        <li>Members are straight, prismatic, rigidly connected, and use Euler–Bernoulli bending (no shear deformation).</li>
+        <li>Uniform member loads are specified in global x/y directions and converted to consistent element nodal loads.</li>
+        <li>Supports restrain translations and/or rotation in global directions. No releases, settlements, temperature loads, or self-weight are included.</li>
+        <li>The deformation scale changes only the drawing, never the numerical results.</li>
+      </ul>
+    </details>
+  </main>
+  <footer>© Heijahid · <a href="https://github.com/Heijahid">GitHub</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
