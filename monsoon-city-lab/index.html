@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a tiny monsoon city, shape its terrain, then compare how roofs, parks, wetlands, drains, and green roofs change surface-water accumulation.">
+  <title>Monsoon City Lab · Heijahid</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Monsoon City Lab <span>Build a city. Rethink the rain.</span></h1>
+    <p>A playful stormwater sandbox inspired by the monsoon cities of Bangladesh.</p>
+  </header>
+  <main>
+    <a class="back-link" href="../">← All tools</a>
+    <section class="notice"><strong>Explore, don’t forecast.</strong> This tiny grid model is for learning and creative experiments. It is not a flood map, drainage design, weather forecast, or safety tool.</section>
+
+    <section class="card controls-card">
+      <div class="section-title"><div><span class="eyebrow">01 · MAKE A PLACE</span><h2>Paint your city</h2><p>Choose a brush, then tap cells. Lower ground attracts surface water.</p></div><div class="action-row"><button id="reset-button" class="ghost" type="button">Reset city</button><button id="export-button" class="ghost" type="button">Export layout</button><button id="import-button" class="ghost" type="button">Import layout</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></div>
+      <div id="brushes" class="brushes" aria-label="City painting tools"></div>
+      <div class="map-shell">
+        <div class="map-caption"><span><strong>Monsoon Town</strong> · 480 m × 400 m · 40 m cells</span><span id="brush-status" aria-live="polite">Brush: Rooftops</span></div>
+        <div id="city-map" class="city-map" role="group" aria-label="Editable city map"></div>
+        <div class="map-legend"><span><i class="legend-dry"></i>Land use</span><span><i class="legend-water"></i>Standing water</span><span><i class="legend-low"></i>Lower terrain</span><span>Hover or focus a cell for elevation and depth</span></div>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><div><span class="eyebrow">02 · SET THE STORM</span><h2>Turn the rain dial</h2><p>Try a short cloudburst, then a long monsoon downpour.</p></div><button id="run-button" type="button">Run the storm ⛈</button></div>
+      <div class="storm-controls">
+        <label>Rain intensity <output id="rain-output">80 mm/h</output><input id="rainfall" type="range" min="10" max="160" step="5" value="80"><span class="range-ends"><span>10 mm/h</span><span>160 mm/h</span></span></label>
+        <label>Storm duration <output id="duration-output">60 min</output><input id="duration" type="range" min="15" max="180" step="15" value="60"><span class="range-ends"><span>15 min</span><span>3 hours</span></span></label>
+        <label>Drain capacity <output id="drain-output">50 mm/h</output><input id="drain-capacity" type="range" min="0" max="150" step="5" value="50"><span class="range-ends"><span>0</span><span>150 mm/h per inlet</span></span></label>
+      </div>
+      <p class="note">Rain is a scenario input, not a live forecast. One inlet cell removes water at the selected rate; the drawn canal cells are open outlets in this simplified model.</p>
+    </section>
+
+    <section id="results" class="results-grid" aria-live="polite">
+      <article class="card metric-card"><span class="eyebrow">MAXIMUM DEPTH</span><strong id="max-depth" class="metric">—</strong><span>deepest cell during the run</span></article>
+      <article class="card metric-card"><span class="eyebrow">WET CELLS</span><strong id="wet-cells" class="metric">—</strong><span>cells with ≥ 50 mm standing water</span></article>
+      <article class="card metric-card"><span class="eyebrow">WATER STILL ON MAP</span><strong id="retained-water" class="metric">—</strong><span>ponding at the end of the storm</span></article>
+      <article class="card metric-card"><span class="eyebrow">SENT TO DRAINS</span><strong id="drained-water" class="metric">—</strong><span>inlet and canal outflow</span></article>
+    </section>
+
+    <section class="card chart-card">
+      <div class="section-title"><div><span class="eyebrow">03 · IMAGINE A GREENER BLOCK</span><h2>What if roofs could soak up rain?</h2><p>Compare your layout with a thought experiment: 25% of rooftop cells become green roofs.</p></div><button id="compare-button" class="ghost" type="button">Compare green roofs</button></div>
+      <div id="comparison" class="comparison" hidden></div>
+      <div class="chart-wrap"><svg id="hydrograph" viewBox="0 0 720 260" role="img" aria-label="Surface water accumulation during the storm"></svg></div>
+      <div class="chart-legend"><span><i class="line-current"></i>Your city</span><span><i class="line-green"></i>Green-roof idea</span></div>
+      <p class="chart-caption">Illustrative city-wide surface ponding over time. The green-roof line appears when you compare scenarios.</p>
+    </section>
+
+    <details class="card model-notes"><summary>How the toy model works</summary>
+      <ul>
+        <li>Each tile represents 40 m × 40 m. Rainfall is applied in 5-minute steps to every tile.</li>
+        <li>Land covers use simple illustrative runoff fractions and infiltration rates; surface water moves toward adjacent lower water-surface elevations.</li>
+        <li>Drain and canal cells remove water at simplified capacities. The chart and summary track water balance, ponding, infiltration, and outflow.</li>
+        <li>Terrain, soil, pipes, buildings, rainfall, and real drainage networks are vastly more complex. Outputs are for exploration only.</li>
+      </ul>
+    </details>
+  </main>
+  <footer>© Heijahid · <a href="https://github.com/Heijahid">GitHub</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
